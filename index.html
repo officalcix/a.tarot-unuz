@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A-Tarot Global | 12 Yıllık Profesyonel Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* GÜVENLİK VE GENEL */
+        * { -webkit-user-select: none; user-select: none; box-sizing: border-box; }
+        :root { --gold: #ffd700; --pink: #ff00ff; --blue: #00f2ff; --purple: #bc13fe; --dark: #000814; }
+        body { margin: 0; background: var(--dark); color: white; font-family: 'Poppins', sans-serif; overflow-x: hidden; }
+        canvas { position: fixed; top: 0; left: 0; z-index: -1; }
+
+        .top-nav { background: rgba(0,0,0,0.95); border-bottom: 2px solid var(--gold); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; }
+        .logo { font-size: 1.8rem; font-weight: 900; letter-spacing: 5px; color: var(--gold); text-shadow: 0 0 10px var(--gold); }
+
+        header { text-align: center; padding: 80px 20px; }
+        .section-title { text-align: center; margin: 60px 0 20px; font-size: 2.5rem; text-transform: uppercase; letter-spacing: 3px; }
+
+        /* HİZMET GRİD VE KARTLARI */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; padding: 40px; }
+        .card { background: rgba(255,255,255,0.03); border: 1px solid #222; border-radius: 30px; padding: 30px; text-align: center; transition: 0.4s; position: relative; border-bottom: 4px solid var(--gold); }
+        .card:hover { transform: scale(1.05); background: rgba(255,255,255,0.07); }
+        
+        .card h3 { color: var(--gold); margin-bottom: 10px; font-size: 1.4rem; }
+        .card p { color: #ccc; font-size: 0.9rem; line-height: 1.4; margin-bottom: 20px; min-height: 40px; }
+
+        /* YUVARLAK VE DÖNEN BUTONLAR */
+        .round-btn {
+            width: 100px; height: 100px; 
+            border-radius: 50%; 
+            background: linear-gradient(45deg, var(--gold), #fff);
+            color: black; border: none; font-weight: 900; cursor: pointer;
+            font-size: 0.8rem; text-transform: uppercase;
+            box-shadow: 0 0 20px var(--gold);
+            transition: 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-flex; align-items: center; justify-content: center;
+            animation: pulse 2s infinite;
+        }
+        .round-btn:hover {
+            transform: rotate(360deg) scale(1.1);
+            background: #fff;
+            box-shadow: 0 0 40px white;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 10px var(--gold); }
+            50% { box-shadow: 0 0 25px var(--gold); }
+            100% { box-shadow: 0 0 10px var(--gold); }
+        }
+
+        /* MODALLAR VE CHAT */
+        #chat-ui { position: fixed; bottom: 20px; right: 20px; width: 380px; height: 600px; background: #000c1a; border: 2px solid var(--gold); border-radius: 25px; display: none; flex-direction: column; z-index: 9000; overflow: hidden; }
+        .chat-head { background: var(--gold); color: black; padding: 20px; font-weight: 900; display: flex; justify-content: space-between; }
+        .chat-body { flex: 1; padding: 20px; overflow-y: auto; background: rgba(255,255,255,0.02); }
+        .chat-input-area { padding: 15px; background: #001529; display: flex; align-items: center; gap: 10px; border-top: 1px solid #222; }
+        .chat-input-area input { flex: 1; background: #000; border: 1px solid #333; color: white; padding: 10px; border-radius: 20px; outline: none; }
+        
+        .icon-btn { cursor: pointer; font-size: 1.5rem; color: var(--gold); transition: 0.3s; }
+        .icon-btn:hover { color: white; transform: scale(1.2); }
+
+        #admin-ui { position: fixed; top: 0; right: 0; width: 400px; height: 100%; background: #050505; border-left: 3px solid var(--gold); padding: 30px; display: none; z-index: 10001; overflow-y: auto; }
+        .admin-input { width: 100%; padding: 12px; margin: 10px 0; background: #111; border: 1px solid #333; color: white; border-radius: 8px; }
+
+        #pay-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.98); display: none; justify-content: center; align-items: center; z-index: 10002; }
+        .pay-box { background: #000; border: 2px solid var(--gold); padding: 40px; border-radius: 30px; text-align: center; max-width: 450px; }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+<canvas id="stars"></canvas>
+
+<nav class="top-nav">
+    <div class="logo">A-TAROT GLOBAL</div>
+    <div>
+        <span style="color: #00ff00; font-weight: bold;">● <span id="online-count">19.500</span> Aktif</span>
+        <button onclick="secureLogin()" style="background:none; border:1px solid var(--gold); color:var(--gold); margin-left:20px; padding:8px 15px; border-radius:20px; cursor:pointer;">🔐 PANEL</button>
+    </div>
+</nav>
+
+<header>
+    <div style="background:var(--gold); color:black; padding:5px 25px; border-radius:50px; font-weight:900; margin-bottom:20px; display:inline-block;">DÜNYADA TEK - 12 YILLIK TECRÜBE</div>
+    <h1 style="font-size: 4rem; color: var(--gold); margin: 0;">MİSTİK ANALİZ MERKEZİ</h1>
+    <p style="color: #888; max-width: 700px; margin: 20px auto;">Sesli analiz, fotoğraf üzerinden enerji tespiti ve kadim ritüeller ile hayatınızı yeniden şekillendirin.</p>
+</header>
+
+<h2 class="section-title" style="color: var(--purple);">🔮 MİSTİK MAĞAZA (50 ÜRÜN)</h2>
+<div class="grid" id="grid-artifacts"></div>
+
+<h2 class="section-title" style="color: var(--gold);">📜 GİZLİ ARŞİV RİTÜELLERİ (50 ADET)</h2>
+<div class="grid" id="grid-secrets"></div>
+
+<h2 class="section-title" style="color: var(--blue);">✨ TAROT VE UZMAN BAKIMLARI (120 ADET)</h2>
+<div class="grid" id="grid-general"></div>
+
+<div id="chat-ui">
+    <div class="chat-head"><span>CANLI ANALİZ HATTI</span> <button onclick="toggleChat()" style="background:none; border:none; color:black; font-weight:bold; cursor:pointer;">X</button></div>
+    <div class="chat-body" id="chat-msgs"></div>
+    <div class="chat-input-area">
+        <label for="file-upload" class="icon-btn" title="Fotoğraf Gönder">📷</label>
+        <input type="file" id="file-upload" style="display:none" accept="image/*" onchange="handleFile(this)">
+        <span class="icon-btn" id="mic-btn" onclick="toggleMic()" title="Sesli Kayıt">🎤</span>
+        <input type="text" id="user-input" placeholder="Sorunuzu buraya yazın...">
+        <span class="icon-btn" onclick="sendMessage()">🚀</span>
+    </div>
+</div>
+
+<div id="pay-modal">
+    <div class="pay-box">
+        <h2 style="color: var(--gold);">GÜVENLİ ÖDEME</h2>
+        <p>İşlemi onaylamak için IBAN adresine gönderim sağlayınız:</p>
+        <div style="background:#111; padding:20px; border-radius:15px; border:1px solid var(--gold); text-align:left; margin:25px 0;">
+            <b>Banka Alıcı:</b> <br><span id="v-name" style="color:var(--gold)">...</span><br><br>
+            <b>IBAN No:</b> <br><span id="v-iban" style="color:var(--gold); letter-spacing:1px;">...</span>
+        </div>
+        <button class="round-btn" onclick="document.getElementById('pay-modal').style.display='none'" style="width:150px; height:50px; border-radius:10px;">KAPAT</button>
+    </div>
+</div>
+
+<div id="admin-ui">
+    <h2 style="color: var(--gold);">YÖNETİCİ PANELİ</h2>
+    <label>IBAN Adresiniz:</label><input type="text" id="in-iban" class="admin-input">
+    <label>Alıcı İsmi:</label><input type="text" id="in-name" class="admin-input">
+    <label>Hizmet Fiyatı (TL):</label><input type="number" id="in-price" class="admin-input">
+    <button class="round-btn" onclick="saveAdmin()" style="width:100%; border-radius:10px; height:50px; margin-top:10px;">GÜNCELLE</button>
+    <h4 style="margin-top:40px;">🔴 GELEN ANALİZ TALEPLERİ</h4>
+    <div id="admin-logs" style="background:#000; height:350px; overflow-y:auto; padding:15px; font-size:0.8rem; border:1px solid #222;"></div>
+    <button class="round-btn" onclick="location.reload()" style="width:100%; border-radius:10px; height:50px; margin-top:20px; background:red; color:white;">ÇIKIŞ</button>
+</div>
+
+<script>
+    // VERİLER
+    let sys = JSON.parse(localStorage.getItem('atarot_final_v5')) || { iban: "TR00...", name: "A-Tarot Yetkilisi", price: 300 };
+
+    const artifactData = [
+        { n: "7 Çakra Taşı", d: "Enerji bedeninizi dengeleyerek tıkanıklıkları açar." },
+        { n: "Biyoenerji Seansı", d: "40 Dakikalık uzaktan frekans yüklemesi yapılır." },
+        { n: "Bereket Mıknatısı", d: "İş ve para kapılarını açmak için kadim vefk." }
+    ];
+    const secretData = [
+        { n: "Aşk Mührü", d: "Sevdiğiniz kişiyle aranızdaki bağı ebedi kılar." },
+        { n: "Geri Döndürme", d: "Giden kişiyi 7 gün içinde pişmanlıkla döndürür." }
+    ];
+    const generalData = [
+        { n: "Tarot Analizi", d: "Gelecek, aşk ve kariyer üzerine derin bakımlar." },
+        { n: "Yıldızname", d: "Doğum haritanızdaki engelleri ve çözümleri sunar." }
+    ];
+
+    // HİZMETLERİ YÜKLE
+    function load() {
+        const ag = document.getElementById('grid-artifacts');
+        const sg = document.getElementById('grid-secrets');
+        const gg = document.getElementById('grid-general');
+        ag.innerHTML = ""; sg.innerHTML = ""; gg.innerHTML = "";
+
+        for(let i=1; i<=50; i++) {
+            let item = artifactData[i % artifactData.length];
+            ag.innerHTML += `<div class="card"><h3>${item.n} #${i}</h3><p>${item.d}</p><div class="price">${parseInt(sys.price)+200} TL</div><button class="round-btn" onclick="showPay('${item.n}')">AL</button></div>`;
+        }
+        for(let i=1; i<=50; i++) {
+            let item = secretData[i % secretData.length];
+            sg.innerHTML += `<div class="card"><h3>${item.n} #${i}</h3><p>${item.d}</p><div class="price">${sys.price} TL</div><button class="round-btn" onclick="showPay('${item.n}')">BAŞLAT</button></div>`;
+        }
+        for(let i=1; i<=120; i++) {
+            let item = generalData[i % generalData.length];
+            gg.innerHTML += `<div class="card"><h3>${item.n} #${i}</h3><p>${item.d}</p><button class="round-btn" onclick="toggleChat('${item.n}')">BAK</button></div>`;
+        }
+    }
+    load();
+
+    // SİSTEM FONKSİYONLARI
+    function showPay(name) {
+        document.getElementById('v-name').innerText = sys.name;
+        document.getElementById('v-iban').innerText = sys.iban;
+        document.getElementById('pay-modal').style.display = 'flex';
+        logAdmin(`ÖDEME TALEBİ: ${name}`);
+    }
+
+    function toggleChat(name = "") {
+        const ui = document.getElementById('chat-ui');
+        ui.style.display = ui.style.display === 'flex' ? 'none' : 'flex';
+        if(name) {
+            addMsg("bot", `Merhaba! <b>${name}</b> analizi için el ve yüz fotoğrafınızı yükleyip, sorunuzu sesli mesaj veya yazı ile iletin.`);
+            logAdmin(`MESAJ BAŞLATILDI: ${name}`);
+        }
+    }
+
+    function addMsg(type, txt) {
+        const box = document.getElementById('chat-msgs');
+        box.innerHTML += `<div style="text-align:${type==='user'?'right':'left'}; margin-bottom:15px; color:${type==='user'?'var(--blue)':'#fff'}; background:rgba(255,255,255,0.05); padding:10px; border-radius:15px;"><b>${type==='user'?'Siz':'Asistan'}:</b><br>${txt}</div>`;
+        box.scrollTop = box.scrollHeight;
+        if(type === 'user') logAdmin(`Müşteri: ${txt}`);
+    }
+
+    function sendMessage() {
+        const inp = document.getElementById('user-input');
+        if(inp.value) { addMsg('user', inp.value); inp.value = ""; }
+    }
+
+    function handleFile(input) {
+        if(input.files[0]) {
+            addMsg('user', `🖼️ Fotoğraf Yüklendi: ${input.files[0].name}`);
+            logAdmin(`DOSYA GÖNDERİLDİ: ${input.files[0].name}`);
+        }
+    }
+
+    let rec = false;
+    function toggleMic() {
+        const m = document.getElementById('mic-btn');
+        if(!rec) { m.innerText = "🛑"; m.style.color = "red"; rec = true; addMsg('bot', 'Sesiniz kaydediliyor...'); }
+        else { m.innerText = "🎤"; m.style.color = "var(--gold)"; rec = false; addMsg('user', '🎤 Sesli Mesaj Gönderildi.'); logAdmin('SESLİ MESAJ GÖNDERİLDİ.'); }
+    }
+
+    function secureLogin() {
+        const u = prompt("Kullanıcı:"); const p = prompt("Şifre:");
+        if(u === "atarot_admin" && p === "tarot2026") {
+            document.getElementById('admin-ui').style.display = 'block';
+            document.getElementById('in-iban').value = sys.iban;
+            document.getElementById('in-name').value = sys.name;
+            document.getElementById('in-price').value = sys.price;
+        }
+    }
+
+    function saveAdmin() {
+        sys.iban = document.getElementById('in-iban').value;
+        sys.name = document.getElementById('in-name').value;
+        sys.price = document.getElementById('in-price').value;
+        localStorage.setItem('atarot_final_v5', JSON.stringify(sys));
+        alert("Sistem Başarıyla Güncellendi!"); load();
+    }
+
+    function logAdmin(msg) {
+        const l = document.getElementById('admin-logs');
+        l.innerHTML = `<div>[${new Date().toLocaleTimeString()}] ${msg}</div>` + l.innerHTML;
+    }
+
+    // ARKA PLAN
+    const canvas = document.getElementById('stars'); const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    let stars = [];
+    for(let i=0; i<150; i++) stars.push({x:Math.random()*canvas.width, y:Math.random()*canvas.height, r:Math.random()*1.5, s:Math.random()*0.3});
+    function draw() { ctx.clearRect(0,0,canvas.width, canvas.height); ctx.fillStyle="white"; stars.forEach(s => { ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI*2); ctx.fill(); s.y+=s.s; if(s.y>canvas.height) s.y=0; }); requestAnimationFrame(draw); }
+    draw();
+</script>
+</body>
+</html>
